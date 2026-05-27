@@ -1,0 +1,39 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" routerLink="/">MovieActivity</a>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      <a class="btn btn-warning btn-sm fw-semibold" routerLink="/contacto">Contacto</a>
+      <button class="theme-toggle-btn btn btn-outline-light btn-sm" type="button" (click)="toggleTheme()">{{ themeLabel }}</button>
+      <a class="btn btn-outline-light btn-sm" routerLink="/">Inicio</a>
+    </div>
+  </div>
+</nav>
+
+<main class="contact-page">
+  <section class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-6">
+        <div class="card shadow-sm border-light contact-card">
+          <div class="card-body p-4 p-md-5">
+            <h1 class="h3 fw-bold mb-4">Informacion de contacto</h1>
+
+            <dl class="row mb-0 contact-list">
+              <dt class="col-sm-4">Nombre</dt>
+              <dd class="col-sm-8">{{ contact.name }}</dd>
+
+              <dt class="col-sm-4">Programa</dt>
+              <dd class="col-sm-8">{{ contact.career }}</dd>
+
+              <dt class="col-sm-4">Correo</dt>
+              <dd class="col-sm-8">
+                <a [href]="'mailto:' + contact.email" class="text-decoration-none">{{ contact.email }}</a>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer />
